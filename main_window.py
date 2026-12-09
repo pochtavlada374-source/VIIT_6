@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QListWidget,
     QVBoxLayout,
+    QHBoxLayout,
     QWidget,
 )
 
@@ -19,28 +20,30 @@ class MainWindow(QMainWindow):
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
 
-        layout = QVBoxLayout()
-        central_widget.setLayout(layout)
+        main_layout = QVBoxLayout()
+        central_widget.setLayout(main_layout)
 
         self.label_new_task = QLabel("Новая задача")
 
+        input_layout = QHBoxLayout()
         self.input_task = QLineEdit()
         self.input_task.setPlaceholderText("Название задачи")
-
         self.button_add = QPushButton("Добавить")
+        input_layout.addWidget(self.input_task)
+        input_layout.addWidget(self.button_add)
 
         self.list_tasks = QListWidget()
 
+        buttons_layout = QHBoxLayout()
         self.button_delete = QPushButton("Удалить")
-
         self.button_clear = QPushButton("Очистить всё")
+        buttons_layout.addWidget(self.button_delete)
+        buttons_layout.addWidget(self.button_clear)
 
         self.label_count = QLabel("Количество задач: 0")
 
-        layout.addWidget(self.label_new_task)
-        layout.addWidget(self.input_task)
-        layout.addWidget(self.button_add)
-        layout.addWidget(self.list_tasks)
-        layout.addWidget(self.button_delete)
-        layout.addWidget(self.button_clear)
-        layout.addWidget(self.label_count)
+        main_layout.addWidget(self.label_new_task)
+        main_layout.addLayout(input_layout)
+        main_layout.addWidget(self.list_tasks)
+        main_layout.addLayout(buttons_layout)
+        main_layout.addWidget(self.label_count)

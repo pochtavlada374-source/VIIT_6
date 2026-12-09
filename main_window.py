@@ -29,6 +29,7 @@ class MainWindow(QMainWindow):
         input_layout = QHBoxLayout()
         self.input_task = QLineEdit()
         self.input_task.setPlaceholderText("Название задачи")
+        self.input_task.returnPressed.connect(self.add_task)
         self.button_add = QPushButton("Добавить")
         self.button_add.clicked.connect(self.add_task)
         input_layout.addWidget(self.input_task)

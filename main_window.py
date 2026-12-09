@@ -53,12 +53,17 @@ class MainWindow(QMainWindow):
         main_layout.addLayout(buttons_layout)
         main_layout.addWidget(self.label_count)
 
+    def update_counter(self):
+        count = self.list_tasks.count()
+        self.label_count.setText(f"Количество задач: {count}")
+
     def add_task(self):
         task_text = self.input_task.text().strip()
 
         if task_text:
             self.list_tasks.addItem(task_text)
             self.input_task.clear()
+            self.update_counter()
         else:
             QMessageBox.warning(self, "Ошибка", "Введите название задачи.")
 
@@ -80,6 +85,7 @@ class MainWindow(QMainWindow):
         if reply == QMessageBox.StandardButton.Yes:
             row = self.list_tasks.row(current_item)
             self.list_tasks.takeItem(row)
+            self.update_counter()
 
     def clear_tasks(self):
         if self.list_tasks.count() == 0:
@@ -96,3 +102,4 @@ class MainWindow(QMainWindow):
 
         if reply == QMessageBox.StandardButton.Yes:
             self.list_tasks.clear()
+            self.update_counter()

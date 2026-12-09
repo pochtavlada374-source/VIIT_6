@@ -14,7 +14,10 @@ from PyQt6.QtWidgets import (
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        self.__init_ui()
+        self.connect_signals()
 
+    def __init_ui(self):
         self.setWindowTitle("Менеджер задач")
         self.resize(500, 400)
 
@@ -29,9 +32,7 @@ class MainWindow(QMainWindow):
         input_layout = QHBoxLayout()
         self.input_task = QLineEdit()
         self.input_task.setPlaceholderText("Название задачи")
-        self.input_task.returnPressed.connect(self.add_task)
         self.button_add = QPushButton("Добавить")
-        self.button_add.clicked.connect(self.add_task)
         input_layout.addWidget(self.input_task)
         input_layout.addWidget(self.button_add)
 
@@ -39,9 +40,7 @@ class MainWindow(QMainWindow):
 
         buttons_layout = QHBoxLayout()
         self.button_delete = QPushButton("Удалить")
-        self.button_delete.clicked.connect(self.delete_task)
         self.button_clear = QPushButton("Очистить всё")
-        self.button_clear.clicked.connect(self.clear_tasks)
         buttons_layout.addWidget(self.button_delete)
         buttons_layout.addWidget(self.button_clear)
 
@@ -52,6 +51,12 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(self.list_tasks)
         main_layout.addLayout(buttons_layout)
         main_layout.addWidget(self.label_count)
+
+    def connect_signals(self):
+        self.input_task.returnPressed.connect(self.add_task)
+        self.button_add.clicked.connect(self.add_task)
+        self.button_delete.clicked.connect(self.delete_task)
+        self.button_clear.clicked.connect(self.clear_tasks)
 
     def update_counter(self):
         count = self.list_tasks.count()

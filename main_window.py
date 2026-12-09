@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QWidget,
+    QMessageBox,
 )
 
 
@@ -55,3 +56,5 @@ class MainWindow(QMainWindow):
         if task_text:
             self.list_tasks.addItem(task_text)
             self.input_task.clear()
+        else:
+            QMessageBox.warning(self, "Ошибка", "Введите название задачи.")

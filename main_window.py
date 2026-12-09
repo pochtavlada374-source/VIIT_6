@@ -41,6 +41,7 @@ class MainWindow(QMainWindow):
         self.button_delete = QPushButton("Удалить")
         self.button_delete.clicked.connect(self.delete_task)
         self.button_clear = QPushButton("Очистить всё")
+        self.button_clear.clicked.connect(self.clear_tasks)
         buttons_layout.addWidget(self.button_delete)
         buttons_layout.addWidget(self.button_clear)
 
@@ -79,3 +80,19 @@ class MainWindow(QMainWindow):
         if reply == QMessageBox.StandardButton.Yes:
             row = self.list_tasks.row(current_item)
             self.list_tasks.takeItem(row)
+
+    def clear_tasks(self):
+        if self.list_tasks.count() == 0:
+            QMessageBox.information(self, "Информация", "Список задач уже пуст.")
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Подтверждение",
+            "Удалить все задачи?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+
+        if reply == QMessageBox.StandardButton.Yes:
+            self.list_tasks.clear()

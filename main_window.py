@@ -29,6 +29,7 @@ class MainWindow(QMainWindow):
         self.input_task = QLineEdit()
         self.input_task.setPlaceholderText("Название задачи")
         self.button_add = QPushButton("Добавить")
+        self.button_add.clicked.connect(self.add_task)
         input_layout.addWidget(self.input_task)
         input_layout.addWidget(self.button_add)
 
@@ -47,3 +48,10 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(self.list_tasks)
         main_layout.addLayout(buttons_layout)
         main_layout.addWidget(self.label_count)
+
+    def add_task(self):
+        task_text = self.input_task.text().strip()
+
+        if task_text:
+            self.list_tasks.addItem(task_text)
+            self.input_task.clear()

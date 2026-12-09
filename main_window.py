@@ -64,8 +64,18 @@ class MainWindow(QMainWindow):
     def delete_task(self):
         current_item = self.list_tasks.currentItem()
 
-        if current_item:
+        if not current_item:
+            QMessageBox.warning(self, "Ошибка", "Выберите задачу для удаления.")
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Подтверждение",
+            f"Удалить задачу «{current_item.text()}»?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+
+        if reply == QMessageBox.StandardButton.Yes:
             row = self.list_tasks.row(current_item)
             self.list_tasks.takeItem(row)
-        else:
-            QMessageBox.warning(self, "Ошибка", "Выберите задачу для удаления.")

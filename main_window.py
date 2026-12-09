@@ -39,6 +39,7 @@ class MainWindow(QMainWindow):
 
         buttons_layout = QHBoxLayout()
         self.button_delete = QPushButton("Удалить")
+        self.button_delete.clicked.connect(self.delete_task)
         self.button_clear = QPushButton("Очистить всё")
         buttons_layout.addWidget(self.button_delete)
         buttons_layout.addWidget(self.button_clear)
@@ -59,3 +60,12 @@ class MainWindow(QMainWindow):
             self.input_task.clear()
         else:
             QMessageBox.warning(self, "Ошибка", "Введите название задачи.")
+
+    def delete_task(self):
+        current_item = self.list_tasks.currentItem()
+
+        if current_item:
+            row = self.list_tasks.row(current_item)
+            self.list_tasks.takeItem(row)
+        else:
+            QMessageBox.warning(self, "Ошибка", "Выберите задачу для удаления.")
